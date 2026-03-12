@@ -1,8 +1,13 @@
+<<<<<<< HEAD
 import React, { useState, useEffect, useRef } from "react";
+=======
+import React, { useState } from "react";
+>>>>>>> bba96a2b1a5e88b445bb1877175185bf4e72a032
 
 function Chatbot() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([
+<<<<<<< HEAD
     { text: "Welcome to Green Home Garden Resort\n How can I help you?", sender: "bot" }
   ]);
   const [input, setInput] = useState("");
@@ -14,11 +19,17 @@ function Chatbot() {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
   }, [messages, open]);
+=======
+    { text: "Unsa may ika alagad nako nimo?", sender: "bot" }
+  ]);
+  const [input, setInput] = useState("");
+>>>>>>> bba96a2b1a5e88b445bb1877175185bf4e72a032
 
   const handleSend = () => {
     if (!input.trim()) return;
 
     const updated = [...messages, { text: input, sender: "user" }];
+<<<<<<< HEAD
     let reply = "Sorry, I can't help with that. Please ask me about our resort amenities or tour schedules!";
 
     if (input.toLowerCase().includes("hi") || input.toLowerCase().includes("hey") || input.toLowerCase().includes("hello")) {
@@ -48,17 +59,41 @@ function Chatbot() {
 
 
     updated.push({ text: reply, sender: "bot" });
+=======
+
+    let reply = "Pasayloa dili ko makatabang basta dili related sa website";
+
+    if (input.toLowerCase().includes("project")) {
+      reply = "Check out the Projects section above!";
+    } else if (input.toLowerCase().includes("contact")) {
+      reply = "Scroll down to the Contact section!";
+    } else if (input.toLowerCase().includes("rada")) {
+      reply = "Alaws lagi 👋";
+    } else if (input.toLowerCase().includes("buang ka")){
+        reply = "Sorry Boss, wala lang ko kasabut pero ug amigo ka ani akong kinomo basig labaw pa sa libat, tarunga lang ng text nimo, mura kag si kinsa ba";
+    } else if (input.toLowerCase().includes("looking")) {
+        reply = "LF kuhaon dayun";
+    }
+
+    updated.push({ text: reply, sender: "bot" });
+
+>>>>>>> bba96a2b1a5e88b445bb1877175185bf4e72a032
     setMessages(updated);
     setInput("");
   };
 
   return (
     <>
+<<<<<<< HEAD
       {/* Cool Floating Toggle Button */}
+=======
+      {/* Toggle Button */}
+>>>>>>> bba96a2b1a5e88b445bb1877175185bf4e72a032
       <div
         onClick={() => setOpen(!open)}
         style={{
           position: "fixed",
+<<<<<<< HEAD
           bottom: "30px",
           right: "30px",
           backgroundColor: "#04502c", // Bright green for contrast
@@ -81,10 +116,27 @@ function Chatbot() {
       </div>
 
       {/* Larger, Sleek Chat Window */}
+=======
+          bottom: "20px",
+          right: "20px",
+          backgroundColor: "#6a11cb",
+          color: "white",
+          padding: "15px",
+          borderRadius: "50%",
+          cursor: "pointer",
+          zIndex: 999
+        }}
+      >
+        💬 {/*Comment rani*/}
+      </div>
+
+      {/* Chat Window */}
+>>>>>>> bba96a2b1a5e88b445bb1877175185bf4e72a032
       {open && (
         <div
           style={{
             position: "fixed",
+<<<<<<< HEAD
             bottom: "110px",
             right: "30px",
             width: "380px", // Increased width
@@ -128,10 +180,26 @@ function Chatbot() {
               gap: "15px" 
             }}
           >
+=======
+            bottom: "80px",
+            right: "20px",
+            width: "300px",
+            height: "400px",
+            backgroundColor: "white",
+            borderRadius: "10px",
+            boxShadow: "0 10px 30px rgba(0,0,0,0.3)",
+            display: "flex",
+            flexDirection: "column",
+            zIndex: 999
+          }}
+        >
+          <div style={{ padding: "10px", overflowY: "auto", flex: 1 }}>
+>>>>>>> bba96a2b1a5e88b445bb1877175185bf4e72a032
             {messages.map((msg, i) => (
               <div
                 key={i}
                 style={{
+<<<<<<< HEAD
                   alignSelf: msg.sender === "user" ? "flex-end" : "flex-start",
                   maxWidth: "80%",
                   padding: "12px 16px",
@@ -144,10 +212,18 @@ function Chatbot() {
                 }}
               >
                 {msg.text}
+=======
+                  textAlign: msg.sender === "user" ? "right" : "left",
+                  margin: "5px 0"
+                }}
+              >
+                <span>{msg.text}</span>
+>>>>>>> bba96a2b1a5e88b445bb1877175185bf4e72a032
               </div>
             ))}
           </div>
 
+<<<<<<< HEAD
           {/* Input Area */}
           <div style={{ padding: "20px", display: "flex", gap: "10px", backgroundColor: "rgba(0,0,0,0.2)" }}>
             <input
@@ -196,6 +272,19 @@ function Chatbot() {
           border-radius: 10px;
         }
       `}</style>
+=======
+          <div style={{ display: "flex", padding: "10px" }}>
+            <input
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Type..."
+              style={{ flex: 1 }}
+            />
+            <button onClick={handleSend}>Send</button>
+          </div>
+        </div>
+      )}
+>>>>>>> bba96a2b1a5e88b445bb1877175185bf4e72a032
     </>
   );
 }
